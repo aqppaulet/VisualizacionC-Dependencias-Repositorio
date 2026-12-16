@@ -1,6 +1,6 @@
-# Topicos_DOC · Laboratorio de punteros en C
+# CTraceViz · Memoria, punteros y dependencias en C
 
-Prototipo para estudiar cómo se explica una escritura indirecta. Abra **index.html** para explorar los cuatro ejercicios sin instalar dependencias. Pulse **Siguiente** hasta el final de «Dos punteros» y seleccione **y**. En B y C, el árbol enlaza la lectura de *p con la escritura de 10 mediante *q. Cada nodo lleva al paso que produjo ese valor. El mapa presenta regiones conceptuales y direcciones didácticas. Las flechas muestran a qué objeto apunta cada puntero. En «Función que devuelve un puntero», avance hasta la instrucción de retorno para ver cómo desaparece el marco de la función y permanece el bloque reservado en el heap. El ejemplo también muestra un objeto estático inicializado en Datos y otro con valor inicial cero en BSS.
+CTraceViz permite explorar las llamadas entre archivos de C y seguir el origen de un valor en los ejercicios con traza. Para empezar, pruebe una escritura indirecta. Abra **index.html** para explorar los cuatro ejercicios sin instalar dependencias. Pulse **Siguiente** hasta el final de «Dos punteros» y seleccione **y**. En B y C, el árbol enlaza la lectura de *p con la escritura de 10 mediante *q. Cada nodo lleva al paso que produjo ese valor. El mapa presenta regiones conceptuales y direcciones didácticas. Las flechas muestran a qué objeto apunta cada puntero. En «Función que devuelve un puntero», avance hasta la instrucción de retorno para ver cómo desaparece el marco de la función y permanece el bloque reservado en el heap. El ejemplo también muestra un objeto estático inicializado en Datos y otro con valor inicial cero en BSS.
 
 ## Explorar un repositorio
 

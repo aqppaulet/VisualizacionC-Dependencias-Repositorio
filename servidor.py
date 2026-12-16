@@ -1,4 +1,4 @@
-"""Laboratorio local. Ejecutar: python3 servidor.py"""
+"""CTraceViz. Laboratorio local. Ejecutar: python3 servidor.py"""
 import json
 import os
 import re
@@ -172,5 +172,5 @@ if __name__=='__main__':
     port=int(os.environ.get('PUERTO','8000'))
     server=ThreadingHTTPServer(('127.0.0.1',port),partial(Handler,directory=str(ROOT)))
     server.cases=load_cases()
-    print(f'Laboratorio disponible en http://127.0.0.1:{port}',flush=True)
+    print(f'CTraceViz disponible en http://127.0.0.1:{port}',flush=True)
     server.serve_forever()

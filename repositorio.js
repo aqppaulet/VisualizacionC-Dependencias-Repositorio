@@ -214,7 +214,7 @@
    await indexFiles(sources,version,result.repository);
   }catch(error){
    if(version===sourceVersion)status().textContent=location.protocol==='file:'
-    ?'Abre Topicos_DOC desde servidor.py para cargar repositorios de GitHub.'
+    ?'Abre CTraceViz desde servidor.py para cargar repositorios de GitHub.'
     :error.message;
   }
  };
