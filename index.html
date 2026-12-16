@@ -1,0 +1,88 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memoria en C · Laboratorio</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#172d35;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1080px;margin:auto;padding:22px}header{border-bottom:1px solid #c6d2ce}h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;margin:7px 0}h2{font-size:21px}small,label{color:#385653}button,select,textarea{font:inherit;padding:7px 12px;border:1px solid #829991;border-radius:4px;background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button.primary{background:#07534a;color:white}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #de9149}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}section{margin:20px 0}pre{background:#192f37;color:#edf8f4;padding:14px;border-radius:5px;overflow:auto;font:15px/1.7 monospace}pre span{display:block;white-space:pre}.current{background:#325950;color:white;font-weight:bold}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #c4cfcb}textarea{width:100%;display:block}fieldset{margin:18px 0;border:1px solid #b8c8bf}#graph ul{border-left:2px solid #97beb1;padding-left:24px;list-style:none}#graph button{font-size:14px;margin:4px}#message{color:#803c16}[hidden]{display:none!important}@media(max-width:740px){.cols{grid-template-columns:1fr;gap:0}header,main{padding:14px}}</style>
+<link rel="stylesheet" href="memoria.css">
+<header><small>Tópicos en Ingeniería de Software · UNSA</small><h1>Memoria y punteros en C</h1></header><main>
+<details id="repository" class="repo-panel">
+  <summary>Explorar un repositorio</summary>
+  <p>Carga un repositorio público de GitHub o una carpeta local. El mapa identifica llamadas directas candidatas en C; la memoria requiere una traza del archivo seleccionado.</p>
+  <form id="repo-github" class="toolbar">
+    <label>URL de GitHub <input id="repo-url" type="url" required maxlength="300" placeholder="https://github.com/usuario/repositorio"></label>
+    <button class="primary" type="submit">Cargar desde GitHub</button>
+  </form>
+  <div class="toolbar">
+    <label>Carpeta del repositorio <input id="repo-folder" type="file" webkitdirectory multiple></label>
+    <label>Traza de memoria opcional <input id="repo-trace" type="file" accept=".js,.json"></label>
+  </div>
+  <p id="repo-status" role="status"></p>
+  <div id="repo-workspace" hidden>
+    <section class="city">
+      <h2>Ciudad del repositorio</h2>
+      <p class="memory-key">Entra en las plataformas verdes para recorrer las carpetas. Selecciona un edificio azul para abrir el código. Las conexiones indican llamadas detectadas.</p>
+      <div class="toolbar city-toolbar">
+        <button type="button" id="city-up">Subir carpeta</button>
+        <strong id="city-path"></strong>
+        <button type="button" id="city-prev" aria-label="Página anterior de edificios">Anterior</button>
+        <button type="button" id="city-next" aria-label="Página siguiente de edificios">Siguiente</button>
+        <span id="city-page"></span>
+        <div class="city-nav">
+          <button type="button" id="city-out" aria-label="Alejar la ciudad">−</button>
+          <button type="button" id="city-in" aria-label="Acercar la ciudad">+</button>
+          <button type="button" id="city-reset">Centrar</button>
+        </div>
+      </div>
+      <div class="city-stage">
+        <canvas id="city-canvas" aria-hidden="true"></canvas>
+        <div id="city-buildings" aria-label="Edificios de la ciudad"></div>
+      </div>
+      <p id="city-selection" class="memory-key" aria-live="polite"></p>
+    </section>
+    <div class="toolbar">
+      <label>Filtrar ruta <input id="repo-filter" type="search" placeholder="src/"></label>
+      <label>Archivo <select id="repo-files"></select></label>
+      <label>Bloque <select id="repo-blocks"></select></label>
+    </div>
+    <small id="repo-file-count"></small>
+    <div class="repo-columns">
+      <section><h2>Mapa de llamadas</h2><div id="repo-map"></div></section>
+      <section><h2>Código del bloque</h2><pre id="repo-code" tabindex="0"></pre></section>
+    </div>
+    <div class="toolbar"><button id="repo-memory" type="button">Ver memoria del bloque</button><span id="repo-memory-status"></span></div>
+    <details id="repo-activity">
+      <summary>Explicar el recorrido en pareja</summary>
+      <p>Una persona sigue las llamadas y la otra verifica las líneas. Expliquen dónde empieza el recorrido, qué archivo continúa y qué evidencia tienen.</p>
+      <label>Explicación <textarea id="repo-notes" rows="3"></textarea></label>
+      <button id="repo-export" type="button">Descargar explicación y referencias</button>
+    </details>
+  </div>
+</details>
+<div class="toolbar"><label>Condición <select id="cond"><option>A</option><option>B</option><option>C</option></select></label><span id="desc"></span></div>
+<section id="lab"><div class="toolbar"><label>Ejercicio <select id="example"><option value="alias">Dos punteros</option><option value="redireccion">Cambio de destino</option><option value="retorno">Función que devuelve un puntero</option><option value="reserva">Memoria dinámica</option></select></label><button id="prev">Anterior</button><button id="next" class="primary">Siguiente</button><b id="progress"></b></div>
+<div class="cols"><div><h2>Código C</h2><pre id="code"></pre></div><div><h2>Estado de memoria</h2><p id="memory-unavailable" hidden>Esta selección no tiene una traza. Importa una traza compatible para ver Stack, Heap, Datos, BSS y Texto durante la ejecución.</p><p id="memory-key" class="memory-key">Las flechas unen cada puntero con su destino. Las direcciones son didácticas.</p>
+<div id="mem" class="memory-map">
+  <div class="memory-region stack-region">
+    <h3>Stack <small>Pila de llamadas</small></h3>
+    <div id="stack-memory"></div>
+  </div>
+  <div class="memory-region heap-region">
+    <h3>Heap <small>Memoria dinámica</small></h3>
+    <div id="heap-memory"></div>
+  </div>
+  <div class="memory-region static-region">
+    <h3>Datos <small>Estáticos inicializados</small></h3>
+    <div id="data-memory"></div>
+  </div>
+  <div class="memory-region static-region">
+    <h3>BSS <small>Estáticos con valor inicial cero</small></h3>
+    <div id="bss-memory"></div>
+  </div>
+  <div class="memory-region code-region">
+    <h3>Texto <small>Instrucciones del programa</small></h3>
+    <code id="text-memory"></code>
+  </div>
+  <canvas id="memory-links" aria-hidden="true"></canvas>
+</div>
+<p id="memory-event" class="memory-event" role="status"></p></div></div>
+<section id="deps"><h2>Dependencias de datos</h2><label>Rastrear el valor de <select id="obj"></select></label><div id="graph"></div></section>
+<section id="tutor"><h2>Tutor de punteros</h2><label>¿Cómo explicarías el paso seleccionado?<textarea id="reason" maxlength="500" rows="2"></textarea></label><button id="ask">Pedir una pista</button><p id="hint" aria-live="polite"></p></section></section>
+<section id="exam" hidden><h2 id="phase"></h2><pre id="task"></pre><form id="answers"><label>Valor final de resultado<input id="value" type="number" required></label><br><label>Línea que escribió el valor leído mediante p<input id="line" type="number" min="1" required></label><label>Justifica por qué esa escritura afecta a la lectura<textarea id="why" required maxlength="800"></textarea></label><button>Guardar respuesta</button></form></section>
+<p id="message" role="status"></p><div class="toolbar"><button id="study">Iniciar prueba inicial</button><button id="finish" hidden>Pasar a la prueba final</button><button id="export">Descargar registro JSON</button></div></main><script src="trazas.js"></script><script src="app.js"></script><script src="ciudad.js"></script><script src="repositorio.js"></script></html>

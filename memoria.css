@@ -1,0 +1,143 @@
+.cols {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+.memory-key {
+  margin: -.25rem 0 .8rem;
+  color: #385653;
+  font-size: .875rem;
+}
+.memory-map {
+  position: relative;
+  padding-right: 62px;
+}
+.memory-region {
+  border: 1px solid #c4d5d5;
+  border-top-width: 0;
+  padding: .65rem .72rem;
+  background: #fff;
+}
+.memory-region:first-child {
+  border-top-width: 1px;
+  border-radius: 6px 6px 0 0;
+}
+.code-region {
+  border-radius: 0 0 6px 6px;
+  background: #e8eff3;
+}
+.stack-region { background: #e9f2fb; }
+.heap-region { background: #e1f2ec; }
+.static-region { background: #f6f1e3; }
+.memory-region h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .7rem;
+  margin: 0 0 .4rem;
+  font-size: 1rem;
+}
+.memory-region h3 small { font-weight: 500; }
+.memory-frame {
+  margin-top: .45rem;
+  padding: .45rem;
+  border: 1px dashed #7796ae;
+  border-radius: 4px;
+}
+.memory-frame > strong {
+  display: block;
+  margin-bottom: .26rem;
+  color: #21435b;
+  font: bold .875rem monospace;
+}
+.memory-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .12rem .4rem;
+  align-items: baseline;
+  margin: .25rem 0;
+  padding: .38rem .5rem;
+  border: 1px solid #90a8ac;
+  border-radius: 3px;
+  background: white;
+}
+.memory-cell.is-changed { border-color: #966120; box-shadow: inset 3px 0 #d38b36; }
+.memory-cell.is-dangling { border-style: dashed; color: #803c16; }
+.memory-cell.is-freed { border-style: dashed; background: #fff5ef; color: #803c16; }
+.memory-cell code, .code-region code { overflow-wrap: anywhere; }
+.memory-cell small { grid-column: 1 / -1; }
+.memory-empty { color: #385653; }
+.memory-event { color: #385653; min-height: 1.5em; margin: .55rem 0 0; }
+#memory-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 740px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .memory-map { padding-right: 48px; }
+}
+
+.repo-panel {
+  margin-bottom: 1.4rem;
+  padding: 1rem;
+  border: 1px solid #c4d5d5;
+  border-radius: 6px;
+  background: #fff;
+}
+.repo-panel summary { cursor: pointer; font-weight: 700; }
+#repo-github { margin-bottom: .75rem; }
+#repo-url {
+  width: min(24rem, 100%);
+  padding: .45rem .55rem;
+  border: 1px solid #829991;
+  border-radius: 4px;
+  font: inherit;
+}
+.repo-panel select { max-width: min(24rem, 75vw); }
+.repo-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+}
+.repo-columns section { margin-bottom: 0; }
+.repo-columns pre { max-height: 26rem; margin-bottom: .75rem; }
+.repo-edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+  margin: .45rem 0;
+  overflow-wrap: anywhere;
+}
+.repo-edge button { overflow-wrap: anywhere; text-align: left; }
+.repo-panel details { margin-top: 1rem; }
+@media (max-width: 740px) {
+  .repo-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+.city-toolbar { margin: .5rem 0; }
+.city-toolbar strong, #city-selection { overflow-wrap: anywhere; }
+.city-stage {
+  position: relative;
+  height: clamp(350px, 61vw, 570px);
+  overflow: hidden;
+  border: 1px solid #304957;
+  border-radius: 8px;
+  background: #142631;
+}
+#city-buildings, #city-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#city-buildings { pointer-events: none; }
+.city-building {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  max-width: 118px;
+  border: 1px solid #56778c;
+  border-radius: 4px;
+  padding: .18rem .38rem;
+  background: #173244;
+  color: #f3fbff;
+  font: 600 .73rem/1.25 monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.city-building[data-kind="carpeta"] { border-color: #659d89; background: #173b36; }
+.city-building:hover, .city-building[aria-pressed="true"] { border-color: #ffcc86; background: #594023; }
+.city-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .35rem; }
+#city-selection { margin-top: .75rem; }
